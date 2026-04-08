@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sharp-edison-f7aa52e6c6-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: sharp-edison-f7aa52e6c6
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

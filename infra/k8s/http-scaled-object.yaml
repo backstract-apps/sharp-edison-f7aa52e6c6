@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: sharp-edison-f7aa52e6c6-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-d3c14f-coll-007a7769e78e42d1aed3ff53f0d82f6e/ # e.g. /infallible-naveen-... sharp-edison-f7aa52e6c6/
+  scaleTargetRef:
+    name: sharp-edison-f7aa52e6c6-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: sharp-edison-f7aa52e6c6-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
